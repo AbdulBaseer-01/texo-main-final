@@ -86,7 +86,8 @@ const productsData: Record<string, CategoryData> = {
       { name: 'Prefab Structures',            image: '/products/prefab/structures/main.webp' },
       { name: 'Prefabricated Accommodation',  image: '/products/prefab/accomodation/main.webp' },
       { name: 'Prefab House',                 image: '/products/prefab/house/main.webp' },
-      { name: 'Prefab Cottages',                 image: '/products/prefab/cottage/images/image1.png' },
+      { name: 'Prefab Cottages',              image: '/products/prefab/cottage/images/image1.png' },
+      { name: 'IOT Pods',                     image: '/products/prefab/iot-pod/image1.png' },
       { name: 'Prefab Schools',               image: '/products/prefab/school/main.webp' },
     ]
   },

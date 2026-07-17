@@ -5672,16 +5672,15 @@ Our Prefab Schools are built to educational standards and can be equipped with m
     },
   },
   "Prefab Cottages": {
-    name: "Prefab Schools",
+    name: "Prefab Cottages",
     category: "Prefab Solutions",
     icon: Factory,
-    description:
-      "Educational facilities built with prefabricated technology for quick deployment",
-    longDescription: `Prefab Schools provide educational facilities that can be rapidly deployed to meet growing demand or emergency situations. These prefabricated structures offer modern learning environments with the speed of modular construction.
+    description: "Elegant prefabricated cottages designed for comfortable living, hospitality, and recreational stays",
+    longDescription: `Texo Prefab Cottages combine modern aesthetics with the efficiency of modular construction, offering fully functional living spaces that can be installed in a fraction of the time required for conventional buildings.
 
-Each school is designed with educational needs in mind, featuring proper classroom layouts, safety features, and modern amenities. The prefabricated approach ensures consistent quality and allows for quick expansion as student populations grow.
+Designed for resorts, farmhouses, eco-tourism projects, weekend retreats, and residential communities, our cottages provide exceptional comfort, durability, and energy efficiency. Every unit is manufactured using premium-quality materials and precision engineering to ensure long-lasting performance in diverse climates.
 
-Our Prefab Schools are built to educational standards and can be equipped with modern teaching technology and facilities.`,
+With customizable layouts, premium interiors, and scalable designs, Texo Prefab Cottages deliver an ideal balance of luxury, practicality, and sustainability for both personal and commercial applications.`,
     gallery: [
       "/products/prefab/cottage/images/image1.png",
       "/products/prefab/cottage/images/image2.png",
@@ -5690,43 +5689,43 @@ Our Prefab Schools are built to educational standards and can be equipped with m
       "/products/prefab/cottage/images/image5.jpg",
     ],
     advantages: [
-      {
-        icon: "ShieldCheck",
-        title: "Safe and Child-Centric Design",
-        description:
-          "Safety is at the core of Texo’s design philosophy. With non-toxic materials, slip-resistant flooring, rounded corners, and fire-resistant structures, Texo prefab schools create an environment where students can thrive worry-free.",
-      },
-      {
-        icon: "Building2",
-        title: "Unmatched Durability",
-        description:
-          "Texo’s prefab schools are built with premium materials, steel and insulated panels, ensuring durability and safety against extreme weather conditions, ensuring safety for students and staff alike.",
-      },
-      {
-        icon: "Leaf",
-        title: "Superior Energy Efficiency",
-        description:
-          "With energy-efficient insulation and smart ventilation systems, Our prefab schools minimize energy consumption while maintaining a comfortable learning environment. This not only saves costs but also promotes eco-friendly education.",
-      },
-      {
-        icon: "Blocks",
-        title: "Flexible and Scalable Designs",
-        description:
-          "Our modular approach allows for easy expansion. Start with a few classrooms and grow into a larger campus effortlessly—Texo prefab schools are designed to adapt to your evolving needs.",
-      },
-      {
-        icon: "Rocket",
-        title: "Quick Assembly, Minimal Disruption",
-        description:
-          "Our prefab schools are designed and assembled in record time, ensuring educational institutions are up and running without delays.The cabins are then transported to your site for a seamless plug-and-play setup, minimizing on-site work and environmental impact.",
-      },
-      {
-        icon: "BadgeDollarSign",
-        title: "Cost-Effective Excellence",
-        description:
-          "We offer a cost-efficient alternative to traditional construction, reducing expenses on materials, labor, and long-term maintenance, making them ideal for budget-conscious projects without sacrificing quality.",
-      },
-    ],
+  {
+    icon: "Home",
+    title: "Modern & Comfortable Living",
+    description:
+      "Thoughtfully designed interiors provide spacious, functional, and comfortable living spaces suitable for residential and hospitality applications.",
+  },
+  {
+    icon: "Building2",
+    title: "Built for Long-Term Durability",
+    description:
+      "Constructed using high-strength steel frames and insulated panels, our prefab cottages withstand harsh weather while requiring minimal maintenance.",
+  },
+  {
+    icon: "Leaf",
+    title: "Energy Efficient Design",
+    description:
+      "Advanced insulation and natural ventilation help reduce energy consumption while maintaining comfortable indoor temperatures throughout the year.",
+  },
+  {
+    icon: "Blocks",
+    title: "Customizable Layouts",
+    description:
+      "Choose from multiple floor plans, interior finishes, and exterior designs to create a cottage tailored to your lifestyle or business requirements.",
+  },
+  {
+    icon: "Rocket",
+    title: "Rapid Installation",
+    description:
+      "Factory-built modules significantly reduce construction time, allowing cottages to be installed quickly with minimal site disruption.",
+  },
+  {
+    icon: "BadgeDollarSign",
+    title: "Cost-Effective Investment",
+    description:
+      "Lower construction costs, faster project completion, and reduced maintenance make prefab cottages a smart long-term investment.",
+  },
+],
     variants: [
       {
         variantName: "Studio",
@@ -5750,57 +5749,196 @@ Our Prefab Schools are built to educational standards and can be equipped with m
       },
     ],
     faq: [
+  {
+    question: "Can I customize my Prefab Cottage?",
+    answer:
+      "Yes. Texo Prefab Cottages are fully customizable to suit your requirements. You can choose the layout, size, exterior finish, interior décor, roofing, insulation, and additional amenities to create a cottage that matches your lifestyle or business needs.",
+  },
+  {
+    question: "What amenities are included in a Prefab Cottage?",
+    answer:
+      "Our prefab cottages can include bedrooms, living areas, kitchens, modern bathrooms, air conditioning, electrical and plumbing systems, premium flooring, insulated walls, and optional smart home features depending on your requirements.",
+  },
+  {
+    question: "How durable are Prefab Cottages?",
+    answer:
+      "Texo Prefab Cottages are engineered using high-strength galvanized steel structures, premium insulated panels, and weather-resistant materials. They are designed to withstand harsh environmental conditions while providing excellent structural integrity for decades.",
+  },
+  {
+    question: "Are Prefab Cottages suitable for permanent living?",
+    answer:
+      "Absolutely. Our cottages are designed for both temporary and permanent use. With proper insulation, premium interiors, and customizable layouts, they offer the comfort and durability of conventional homes while being significantly faster to construct.",
+  },
+  {
+    question: "Are Prefab Cottages environmentally friendly?",
+    answer:
+      "Yes. Prefabricated construction generates significantly less waste than traditional construction and uses energy-efficient insulation materials. This reduces environmental impact while lowering long-term operating costs.",
+  },
+  {
+    question: "How much does a Prefab Cottage cost?",
+    answer:
+      "The cost depends on factors such as size, layout, finishes, smart features, and customization. Texo offers flexible solutions to fit a wide range of budgets while maintaining premium quality and performance.",
+  },
+],
+
+applications: [
+  {
+    heading: "Resorts & Eco Tourism",
+    description:
+      "Luxury prefab cottages provide comfortable accommodation for resorts, eco-tourism destinations, and glamping projects while blending seamlessly with natural surroundings.",
+    image: "/products/prefab/cottage/images/image1.png",
+  },
+  {
+    heading: "Farmhouses & Weekend Homes",
+    description:
+      "Ideal for private retreats, vacation homes, and farmhouses, offering a peaceful living experience with quick installation and modern amenities.",
+    image: "/products/prefab/cottage/images/image2.png",
+  },
+  {
+    heading: "Residential Communities",
+    description:
+      "Suitable for gated communities, staff housing, and affordable residential developments where rapid construction and long-term durability are essential.",
+    image: "/products/prefab/cottage/images/image3.png",
+  },
+],
+    trustBand: {
+      citiesCovered: 180,
+      completedProjects: 320,
+      customerSatisfaction: 97,
+    },
+  },
+  "IOT Pods": {
+    name: "IOT Pods",
+    category: "Prefab Solutions",
+    icon: Factory,
+    description:
+  "Smart modular pods integrated with IoT technology for connected workspaces, monitoring, and automation",
+    longDescription: `Texo IoT Pods are next-generation intelligent modular spaces engineered to combine robust structural performance with advanced smart technology. Built using galvanized steel frameworks, premium insulation systems, and weather-resistant materials, these pods are designed to withstand demanding environmental conditions while delivering exceptional comfort and durability.
+
+Equipped with AI-powered smart home integration, biometric access control, intelligent lighting, automated climate management, motorized curtains, and centralized mobile connectivity, IoT Pods offer a seamless connected living and working experience. Premium interiors, luxury finishes, and energy-efficient systems ensure both functionality and sophistication.
+
+Ideal for smart offices, executive cabins, security command centers, remote workspaces, luxury accommodations, and innovation hubs, Texo IoT Pods provide a future-ready solution that combines rapid modular deployment with intelligent automation, sustainability, and modern design.`,
+    gallery: [
+      "/products/prefab/iot-pod/ext-1.png",
+      "/products/prefab/iot-pod/ext-2.png",
+      "/products/prefab/iot-pod/ext-3.png",
+      "/products/prefab/iot-pod/ext-4.png",
+      "/products/prefab/iot-pod/image-night-full-int.png",
+      "/products/prefab/iot-pod/living.png",
+    ],
+    advantages: [
+  {
+    icon: "Cpu",
+    title: "Smart IoT Integration",
+    description:
+      "Designed to seamlessly accommodate IoT devices, automation systems, sensors, and connected infrastructure for intelligent operations.",
+  },
+  {
+    icon: "ShieldCheck",
+    title: "Secure & Reliable",
+    description:
+      "Robust construction combined with support for surveillance, smart access control, and monitoring systems ensures secure operation.",
+  },
+  {
+    icon: "Zap",
+    title: "Energy Optimized",
+    description:
+      "Smart lighting, climate control, and energy management systems help optimize operational efficiency while reducing power consumption.",
+  },
+  {
+    icon: "Blocks",
+    title: "Flexible Modular Design",
+    description:
+      "Expandable modular architecture allows easy customization for different industries, applications, and future technology upgrades.",
+  },
+  {
+    icon: "Rocket",
+    title: "Fast Deployment",
+    description:
+      "Factory-manufactured pods can be transported and installed quickly, minimizing downtime and accelerating project execution.",
+  },
+  {
+    icon: "BadgeDollarSign",
+    title: "Reduced Operational Costs",
+    description:
+      "Efficient modular construction and intelligent automation lower maintenance expenses while improving productivity over the long term.",
+  },
+],
+    variants: [
       {
-        question: "Can I customize my Prefab School?",
-        answer:
-          "Absolutely! Texo Prefab World specializes in tailored solutions. From layout and size to materials and finishes, we work with you to create a Prefab School that aligns perfectly with your educational requirements and vision for modern learning environments.",
+        variantName: "Studio",
+        variantImage: "/products-hero.png",
+        variantInterior: "/siteoffice-2.webp",
       },
       {
-        question: "What amenities can I expect in a Prefab School?",
-        answer:
-          "At Texo Prefab World, our Prefab Schools come equipped with features such as electrical and plumbing systems, climate control, insulated walls, and customizable classroom layouts. Additional options include specialized spaces like science labs, libraries, play areas, and staff rooms to ensure the facility is fully equipped for quality education.",
+        variantName: "1-BHK",
+        variantImage: "/siteoffice-2.webp",
+        variantInterior: "/siteoffice-2.webp",
       },
       {
-        question: "How do I maintain a Prefab School?",
-        answer:
-          "Prefab Schools from Texo Prefab World are built with low-maintenance, high-quality materials. Routine upkeep includes maintaining the HVAC system, checking electrical connections, and regular cleaning to preserve the facility’s appearance and functionality. Our schools are designed to be durable and easy to maintain, ensuring long-term usability.",
+        variantName: "2-BHK",
+        variantImage: "/products-hero.png",
+        variantInterior: "/siteoffice-2.webp",
       },
       {
-        question: "What is Prefab School special about and is it strong?",
-        answer:
-          "A Prefab School stands out for its efficient and adaptable design, offering both functionality and flexibility. Its prefabricated structure allows for rapid installation and customization, making it ideal for growing communities or areas in need of quick educational infrastructure. The design maximizes space utilization while ensuring a safe, comfortable, and inspiring environment for students and staff.\n\nAt Texo Prefab World, we ensure that every Prefab School is built with precision and high-quality materials, seamlessly combining innovation with practicality to support modern education.\n\nIn terms of strength, Prefab Schools are exceptionally robust. Their solid construction ensures stability and resistance to environmental factors like weather, heavy use, and wear. With Texo Prefab World’s expert engineering, our prefab schools are built to last, providing safe and durable spaces for learning.",
-      },
-      {
-        question: "Are Prefab Schools eco-friendly?",
-        answer:
-          "Sustainability is a core value at Texo Prefab World. Our Prefab Schools are designed with eco-friendly materials and energy-efficient systems. Options like solar panels, rainwater harvesting, and energy-saving lighting make them a sustainable choice for educational institutions seeking to reduce their environmental impact.",
-      },
-      {
-        question: "What is the typical cost of a Prefab School?",
-        answer:
-          "Texo Prefab World offers Prefab Schools at competitive prices. The cost depends on factors like size, features, and customization. Whether you need a compact primary school or a larger facility with specialized classrooms, we have options to meet your budget and educational needs.",
+        variantName: "3-BHK",
+        variantImage: "/products-hero.png",
+        variantInterior: "/siteoffice-2.webp",
       },
     ],
-    applications: [
-      {
-        heading: "Rural & Remote Learning Centers",
-        description:
-          "Texo Prefab Schools provide durable and rapidly deployable educational infrastructure for rural communities and remote regions. Their modular construction enables quick setup, cost efficiency, and reliable learning environments where conventional construction may be challenging.",
-        image: "/products/prefab/cottage/images/image1.png",
-      },
-      {
-        heading: "Urban Pop-Up Schools",
-        description:
-          "Designed to address overcrowding and expanding educational needs, prefab schools offer flexible classroom spaces for urban institutions. Their modern design and efficient installation make them ideal for temporary campuses, expansion projects, and pilot education programs.",
-        image: "/products/prefab/cottage/images/image2.png",
-      },
-      {
-        heading: "Early Childhood Education Spaces",
-        description:
-          "Created with young learners in mind, these prefab schools provide safe, engaging, and comfortable environments for preschools and kindergartens. Bright interiors, child-friendly layouts, and durable construction support creativity, learning, and development.",
-        image: "/products/prefab/cottage/images/image3.png",
-      },
-    ],
+    faq: [
+  {
+    question: "What are IoT Pods?",
+    answer:
+      "Texo IoT Pods are intelligent modular structures equipped with smart automation, connected devices, biometric access, climate control, and centralized monitoring systems. They are designed for modern workspaces, smart facilities, and premium living environments.",
+  },
+  {
+    question: "Can IoT Pods be customized?",
+    answer:
+      "Yes. Every IoT Pod can be customized based on its intended application, including layout, smart automation features, lighting systems, access control, interiors, networking infrastructure, and equipment integration.",
+  },
+  {
+    question: "Which smart features are available?",
+    answer:
+      "IoT Pods can include AI-powered lighting, smart climate control, biometric door locks, automated curtains, CCTV integration, mobile app connectivity, voice assistant compatibility, occupancy sensors, and centralized monitoring systems.",
+  },
+  {
+    question: "Are IoT Pods durable enough for outdoor installation?",
+    answer:
+      "Absolutely. Texo IoT Pods are built using galvanized steel structures, premium insulation, weatherproof aluminum exteriors, UV-resistant coatings, and high-performance materials that provide excellent durability in diverse environments.",
+  },
+  {
+    question: "Are IoT Pods energy efficient?",
+    answer:
+      "Yes. Smart energy management systems, insulated construction, automated lighting, and intelligent climate control help reduce energy consumption while maximizing occupant comfort.",
+  },
+  {
+    question: "What industries can use IoT Pods?",
+    answer:
+      "IoT Pods are suitable for smart offices, security cabins, industrial control rooms, healthcare facilities, research centers, educational campuses, remote workspaces, hospitality, and many other applications requiring intelligent modular infrastructure.",
+  },
+],
+
+applications: [
+  {
+    heading: "Smart Offices & Executive Workspaces",
+    description:
+      "Fully connected modular offices equipped with intelligent lighting, biometric access, climate automation, and centralized smart controls for modern businesses.",
+    image: "/products/prefab/iot-pod/ext-4.png",
+  },
+  {
+    heading: "Industrial Monitoring & Control Rooms",
+    description:
+      "Ideal for manufacturing plants, utilities, and infrastructure projects requiring secure monitoring stations with IoT-enabled equipment and real-time operational control.",
+    image: "/products/prefab/iot-pod/image-night-full-int.png",
+  },
+  {
+    heading: "Security & Surveillance Pods",
+    description:
+      "Designed for gated communities, commercial complexes, campuses, and industrial facilities with integrated CCTV systems, biometric access, communication equipment, and smart monitoring capabilities.",
+    image: "/products/prefab/iot-pod/ext-1.png",
+  },
+],
     trustBand: {
       citiesCovered: 180,
       completedProjects: 320,
