@@ -2,99 +2,132 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 
-const COOKIE_NAME = "texo_admin_session";
-const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 4; // 4 hours
+const COOKIE_NAME = "admin_session";
+const SESSION_DURATION = 60 * 60 * 4; // 4 hours
 
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "";
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
-const COOKIE_SECRET = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
-
-function ensureSecret() {
-  if (!COOKIE_SECRET) {
-    throw new Error("ADMIN AUTH COOKIE_SECRET is missing. Set SUPABASE_SERVICE_ROLE_KEY in .env.local.");
-  }
-}
+const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || "";
 
 function createSignature(value: string) {
-  ensureSecret();
-  return crypto.createHmac("sha256", COOKIE_SECRET).update(value).digest("hex");
+  if (!SESSION_SECRET) {
+    throw new Error("ADMIN_SESSION_SECRET is missing.");
+  }
+
+  return crypto
+    .createHmac("sha256", SESSION_SECRET)
+    .update(value)
+    .digest("hex");
 }
 
-function encodePayload(payload: object) {
-  return Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
-}
-
-function decodePayload(token: string) {
-  return JSON.parse(Buffer.from(token, "base64url").toString("utf8"));
-}
-
-export function isAdminEmail(email: string) {
-  return email === ADMIN_EMAIL;
-}
-
-export function isAdminPassword(password: string) {
-  return password === ADMIN_PASSWORD;
-}
-
-export function createAdminToken(email: string) {
+function createToken(username: string, email: string) {
   const payload = {
+    username,
     email,
-    expiresAt: Date.now() + COOKIE_MAX_AGE_SECONDS * 1000,
+    expiresAt: Date.now() + SESSION_DURATION * 1000,
   };
-  const token = encodePayload(payload);
-  const signature = createSignature(token);
-  return `${token}.${signature}`;
+
+  const encodedPayload = Buffer.from(
+    JSON.stringify(payload)
+  ).toString("base64url");
+
+  const signature = createSignature(encodedPayload);
+
+  return `${encodedPayload}.${signature}`;
 }
 
-export function verifyAdminToken(cookieValue: string | undefined) {
-  if (!cookieValue) return null;
-  const [token, signature] = cookieValue.split(".");
-  if (!token || !signature) return null;
-  if (createSignature(token) !== signature) return null;
+function verifyToken(token: string | undefined) {
+  if (!token) return null;
 
-  let payload;
-  try {
-    payload = decodePayload(token) as { email: string; expiresAt: number };
-  } catch {
+  const [payload, signature] = token.split(".");
+
+  if (!payload || !signature) {
     return null;
   }
 
-  if (!payload?.email || !payload?.expiresAt) return null;
-  if (payload.expiresAt < Date.now()) return null;
-  return payload.email;
+  const expectedSignature = createSignature(payload);
+
+  if (signature !== expectedSignature) {
+    return null;
+  }
+
+  try {
+    const decoded = JSON.parse(
+      Buffer.from(payload, "base64url").toString("utf8")
+    );
+
+    if (!decoded.username || !decoded.email || !decoded.expiresAt) {
+      return null;
+    }
+
+    if (decoded.expiresAt < Date.now()) {
+      return null;
+    }
+
+    return {
+      username: decoded.username,
+      email: decoded.email,
+    };
+  } catch {
+    return null;
+  }
 }
 
-export async function getAdminSessionEmail() {
-  const cookieStore = await cookies();
-  const cookieValue = cookieStore.get(COOKIE_NAME)?.value;
-  return verifyAdminToken(cookieValue);
+export function validateAdminCredentials(
+  username: string,
+  email: string,
+  password: string
+) {
+  return (
+    username === ADMIN_USERNAME &&
+    email === ADMIN_EMAIL &&
+    password === ADMIN_PASSWORD
+  );
 }
 
 export function createAdminSessionResponse() {
-  const token = createAdminToken(ADMIN_EMAIL);
-  const response = NextResponse.json({ success: true });
+  const token = createToken(ADMIN_USERNAME, ADMIN_EMAIL);
+
+  const response = NextResponse.json({
+    success: true,
+  });
+
   response.cookies.set({
     name: COOKIE_NAME,
     value: token,
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: COOKIE_MAX_AGE_SECONDS,
+    maxAge: SESSION_DURATION,
   });
+
   return response;
 }
 
+export async function getAdminSession() {
+  const cookieStore = await cookies();
+
+  const token = cookieStore.get(COOKIE_NAME)?.value;
+
+  return verifyToken(token);
+}
+
 export function clearAdminSessionResponse() {
-  const response = NextResponse.json({ success: true });
+  const response = NextResponse.json({
+    success: true,
+  });
+
   response.cookies.set({
     name: COOKIE_NAME,
     value: "",
-    path: "/",
     httpOnly: true,
-    sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
     maxAge: 0,
   });
+
   return response;
 }

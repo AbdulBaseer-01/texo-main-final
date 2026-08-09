@@ -1,18 +1,48 @@
-import { NextRequest } from "next/server";
-import { isAdminEmail, isAdminPassword, createAdminSessionResponse } from "@/lib/adminAuth";
+import { NextRequest, NextResponse } from "next/server";
+import {
+  validateAdminCredentials,
+  createAdminSessionResponse,
+} from "@/lib/adminAuth";
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const email = String(body.email || "").trim();
-  const password = String(body.password || "");
+  try {
+    const body = await request.json();
 
-  if (!email || !password) {
-    return new Response(JSON.stringify({ error: "Email and password are required." }), { status: 400, headers: { "Content-Type": "application/json" } });
+    const username = String(body.username || "").trim();
+    const email = String(body.email || "").trim();
+    const password = String(body.password || "");
+
+    if (!username || !email || !password) {
+      return NextResponse.json(
+        {
+          error: "Username, email and password are required.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const valid = validateAdminCredentials(
+      username,
+      email,
+      password
+    );
+
+    if (!valid) {
+      return NextResponse.json(
+        {
+          error: "Invalid admin credentials.",
+        },
+        { status: 401 }
+      );
+    }
+
+    return createAdminSessionResponse();
+  } catch {
+    return NextResponse.json(
+      {
+        error: "Something went wrong.",
+      },
+      { status: 500 }
+    );
   }
-
-  if (!isAdminEmail(email) || !isAdminPassword(password)) {
-    return new Response(JSON.stringify({ error: "Invalid admin credentials." }), { status: 401, headers: { "Content-Type": "application/json" } });
-  }
-
-  return createAdminSessionResponse();
 }
