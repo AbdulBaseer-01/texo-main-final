@@ -55,7 +55,7 @@ export const productsData: Record<string, ProductData> = {
     longDescription: `Featuring the iconic triangular design, this luxurious prefab home seamlessly blends elegance with innovation, maximizing natural light and energy efficiency. Available in versatile configurations for families of all sizes, including 1, 2, 3, and 4 BHK configurations, the A-frame cabin is tailored to meet your diverse needs.
     Constructed with advanced steel framing and our proprietary modular system, the A-frame cabin exemplifies simplicity while providing a budget-friendly solution that does not compromise on style. Its minimalistic design reduces construction costs while offering a chic and timeless architectural aesthetic. Redefine your lifestyle with Texo Prefab World’s signature sophistication.`,
     gallery: [
-      "/products/woodenseries/aframe/a-frame-hero.png",
+      "/products/woodenseries/aframe/a-frame-hero.webp",
       "/products/woodenseries/aframe/a-frame-hero-img.png",
       "/products/woodenseries/aframe/a-frames-2-ai.jpg",
       "/products/woodenseries/aframe/a-fram-ai-gen.jpg",
@@ -103,21 +103,21 @@ export const productsData: Record<string, ProductData> = {
       {
         variantName: "Studio",
         variantImage: "/products/woodenseries/aframe/a-frame-hero-img.png",
-        variantInterior: "/products/woodenseries/aframe/a-frame-hero.png",
+        variantInterior: "/products/woodenseries/aframe/a-frame-hero.webp",
       },
       {
         variantName: "1-BHK",
         variantImage: "/products/woodenseries/aframe/a-frames-2-ai.jpg",
-        variantInterior: "/products/woodenseries/aframe/a-frame-hero.png",
+        variantInterior: "/products/woodenseries/aframe/a-frame-hero.webp",
       },
       {
         variantName: "2-BHK",
         variantImage: "/products/woodenseries/aframe/a-fram-ai-gen.jpg",
-        variantInterior: "/products/woodenseries/aframe/a-frame-hero.png",
+        variantInterior: "/products/woodenseries/aframe/a-frame-hero.webp",
       },
       {
         variantName: "3-BHK",
-        variantImage: "/products/woodenseries/aframe/a-frame-hero.png",
+        variantImage: "/products/woodenseries/aframe/a-frame-hero.webp",
         variantInterior: "/products/woodenseries/aframe/a-frame-hero-img.png",
       },
     ],
@@ -366,7 +366,7 @@ export const productsData: Record<string, ProductData> = {
 
       `,
     gallery: [
-      "/products/woodenseries/arcpod/arc-pod-main.jpg",
+      "/products/woodenseries/arcpod/arc-pod-main.webp",
       "/products/woodenseries/arcpod/arc-2.jpg",
       "/products/woodenseries/arcpod/arc-int.jpg",
       "/products/woodenseries/arcpod/techspecs/ts-8.png",
@@ -798,7 +798,7 @@ export const productsData: Record<string, ProductData> = {
       Whether you're building your dream home or creating a family retreat, our Wooden Houses offer the perfect blend of tradition and modernity.
     `,
     gallery: [
-      "/products/woodenseries/wooden/wooden-house-main.jpg",
+      "/products/woodenseries/wooden/wooden-house-main.webp",
       "/products/woodenseries/wooden/wooden-2.png",
       "/products/woodenseries/wooden/img-1.jpg",
     ],
@@ -843,23 +843,23 @@ export const productsData: Record<string, ProductData> = {
     variants: [
       {
         variantName: "Studio",
-        variantImage: "/products/woodenseries/wooden/wooden-house-main.jpg",
-        variantInterior: "/products/woodenseries/wooden/wooden-house-main.jpg",
+        variantImage: "/products/woodenseries/wooden/wooden-house-main.webp",
+        variantInterior: "/products/woodenseries/wooden/wooden-house-main.webp",
       },
       {
         variantName: "1-BHK",
-        variantImage: "/products/woodenseries/wooden/wooden-house-main.jpg",
-        variantInterior: "/products/woodenseries/wooden/wooden-house-main.jpg",
+        variantImage: "/products/woodenseries/wooden/wooden-house-main.webp",
+        variantInterior: "/products/woodenseries/wooden/wooden-house-main.webp",
       },
       {
         variantName: "2-BHK",
-        variantImage: "/products/woodenseries/wooden/wooden-house-main.jpg",
-        variantInterior: "/products/woodenseries/wooden/wooden-house-main.jpg",
+        variantImage: "/products/woodenseries/wooden/wooden-house-main.webp",
+        variantInterior: "/products/woodenseries/wooden/wooden-house-main.webp",
       },
       {
         variantName: "3-BHK",
-        variantImage: "/products/woodenseries/wooden/wooden-house-main.jpg",
-        variantInterior: "/products/woodenseries/wooden/wooden-house-main.jpg",
+        variantImage: "/products/woodenseries/wooden/wooden-house-main.webp",
+        variantInterior: "/products/woodenseries/wooden/wooden-house-main.webp",
       },
     ],
     faq: [
@@ -1291,23 +1291,23 @@ export const productsData: Record<string, ProductData> = {
     variants: [
       {
         variantName: "Studio",
-        variantImage: "/products/woodenseries/wooden/wooden-house-main.jpg",
-        variantInterior: "/products/woodenseries/aframe/a-frame-hero.png",
+        variantImage: "/products/woodenseries/wooden/wooden-house-main.webp",
+        variantInterior: "/products/woodenseries/aframe/a-frame-hero.webp",
       },
       {
         variantName: "1-BHK",
-        variantImage: "/products/woodenseries/aframe/a-frame-hero.png",
-        variantInterior: "/products/woodenseries/wooden/wooden-house-main.jpg",
+        variantImage: "/products/woodenseries/aframe/a-frame-hero.webp",
+        variantInterior: "/products/woodenseries/wooden/wooden-house-main.webp",
       },
       {
         variantName: "2-BHK",
-        variantImage: "/products/woodenseries/wooden/wooden-house-main.jpg",
-        variantInterior: "/products/woodenseries/wooden/wooden-house-main.jpg",
+        variantImage: "/products/woodenseries/wooden/wooden-house-main.webp",
+        variantInterior: "/products/woodenseries/wooden/wooden-house-main.webp",
       },
       {
         variantName: "3-BHK",
         variantImage: "/products/woodenseries/aframe/a-frames-2-ai.jpg",
-        variantInterior: "/products/woodenseries/wooden/wooden-house-main.jpg",
+        variantInterior: "/products/woodenseries/wooden/wooden-house-main.webp",
       },
     ],
     faq: [

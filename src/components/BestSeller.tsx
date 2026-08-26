@@ -2,6 +2,7 @@
 import React, { useRef } from 'react'
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { Merriweather, Playfair_Display } from 'next/font/google'
+import Image from 'next/image'
 
 const merri = Merriweather({
   subsets: ['latin'],
@@ -25,21 +26,21 @@ const bestSellerOffices: Office[] = [
   {
     id: 1,
     name: "A Frame Cabin",
-    image: "/products/woodenseries/aframe/a-frame-hero.png",
+    image: "/products/woodenseries/aframe/a-frame-hero.webp",
     features: ["Soundproof walls", "Climate control", "Premium finishes"],
     badge: "Most Popular"
   },
   {
     id: 2,
     name: "Wooden House",
-    image: "/products/woodenseries/wooden/wooden-house-main.jpg",
+    image: "/products/woodenseries/wooden/wooden-house-main.webp",
     features: ["Conference setup", "Dual entry", "Smart lighting"],
     badge: "Best Value"
   },
   {
     id: 3,
     name: "Arc Pod",
-    image: "/products/woodenseries/arcpod/arc-pod-main.jpg",
+    image: "/products/woodenseries/arcpod/arc-pod-main.webp",
     features: ["Creative layout", "Glass walls", "Tech integrated"]
   }
 ]
@@ -175,13 +176,19 @@ const OfficeCard = ({ office, index }: { office: Office; index: number }) => {
         )}
 
         <div className="relative h-64 overflow-hidden bg-[#f8f5f0]">
-          <motion.img
+          <motion.div
             whileHover={{ scale: 1.08 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            src={office.image}
-            alt={office.name}
-            className="w-full h-full object-cover"
-          />
+            className="relative w-full h-full"
+          >
+            <Image
+              fill
+              src={office.image}
+              alt={office.name}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover"
+            />
+          </motion.div>
           <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
 

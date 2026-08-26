@@ -58,7 +58,7 @@ const productsData: Record<string, CategoryData> = {
     products: [
       { name: 'A-Frame Cabin',  image: '/products/woodenseries/aframe/a-frame-hero-img.png' },
       { name: 'Arc Pod',        image: '/products/woodenseries/arcpod/arc-pod-main.jpg' },
-      { name: 'Wooden House',   image: '/products/woodenseries/wooden/wooden-house-main.jpg' },
+      { name: 'Wooden House',   image: '/products/woodenseries/wooden/wooden-house-main.webp' },
       { name: 'Smart House',    image: '/products/woodenseries/smart/main.png' },
     ]
   },

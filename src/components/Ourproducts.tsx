@@ -22,7 +22,7 @@
 //     title: 'Wooden Series',
 //     description:
 //       'Discover our signature luxury line, including the Arc Pod, A-Frame Cabin, Smart House, and other modular wooden structures. Designed to blend elegance, comfort, and sustainability.',
-//     image: '/products/woodenseries/wooden/wooden-house-main.jpg',
+//     image: '/products/woodenseries/wooden/wooden-house-main.webp',
 //     features: ['Quick Installation', 'Energy Efficient', 'Customizable Design'],
 //     link: '/products/modular-homes'
 //   },
@@ -391,7 +391,7 @@ const products = [
     title: 'Wooden Series',
     description:
       'Our signature line featuring Arc Pod, A-Frame Cabin, Smart House, and other modular wooden structures — designed for elegance, comfort, and long-term sustainability.',
-    image: '/products/woodenseries/wooden/wooden-house-main.jpg',
+    image: '/products/woodenseries/wooden/wooden-house-main.webp',
     features: ['Quick Installation', 'Energy Efficient', 'Customizable Design'],
     link: '/products/modular-homes',
   },

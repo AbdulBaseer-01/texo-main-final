@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import {
   Home,
   Building2,
@@ -48,7 +49,7 @@ const productsData: Record<string, CategoryData> = {
     products: [
       { name: "A-Frame Cabin", image: "/products/woodenseries/aframe/a-frame-hero-img.png" },
       { name: "Arc Pod", image: "/products/woodenseries/arcpod/arc-pod-main.jpg" },
-      { name: "Wooden House", image: "/products/woodenseries/wooden/wooden-house-main.jpg" },
+      { name: "Wooden House", image: "/products/woodenseries/wooden/wooden-house-main.webp" },
       { name: "Smart House", image: "/products/woodenseries/smart/main.png" },
     ],
   },
@@ -438,10 +439,12 @@ export default function Dashboard() {
                                   : "border-[#2A2A2A] hover:border-[#3A3A3A]"
                               }`}
                             >
-                              <img
+                              <Image
+                                fill
                                 src={product.image}
                                 alt={product.name}
                                 className="w-full h-full object-cover"
+                                sizes="104px"
                                 onError={(e) => {
                                   (e.target as HTMLImageElement).src =
                                     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23252525'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23444' font-size='9' font-family='monospace'%3ENO IMG%3C/text%3E%3C/svg%3E";
@@ -544,10 +547,12 @@ export default function Dashboard() {
               transition={{ duration: 0.28, ease: "easeOut" }}
               className="relative w-full h-full flex items-center justify-center px-10 py-8"
             >
-              <img
+              <Image
+                fill
                 src={selectedProduct.image}
                 alt={selectedProduct.name}
                 className="max-w-full max-h-full object-contain rounded-sm"
+                sizes="calc(100vw - 500px)"
                 style={{ boxShadow: "0 24px 80px rgba(0,0,0,0.6)" }}
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
