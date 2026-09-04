@@ -57,7 +57,7 @@ const productsData: Record<string, CategoryData> = {
     longDescription: 'Our Wooden Series represents the finest in sustainable modular architecture. Each structure is crafted from responsibly sourced timber, precision-engineered for structural integrity while preserving the warmth and character of natural wood. Whether nestled in a forest retreat or set against an urban backdrop, these cabins deliver a living experience that is both timeless and contemporary — marrying the craftsmanship of traditional joinery with the efficiency of modern prefabrication.',
     products: [
       { name: 'A-Frame Cabin',  image: '/products/woodenseries/aframe/a-frame-hero-img.png' },
-      { name: 'Arc Pod',        image: '/products/woodenseries/arcpod/arc-pod-main.jpg' },
+      { name: 'Arc Pod',        image: '/products/woodenseries/arcpod/arc-pod-main.webp' },
       { name: 'Wooden House',   image: '/products/woodenseries/wooden/wooden-house-main.webp' },
       { name: 'Smart House',    image: '/products/woodenseries/smart/main.png' },
     ]
@@ -87,7 +87,7 @@ const productsData: Record<string, CategoryData> = {
       { name: 'Prefabricated Accommodation',  image: '/products/prefab/accomodation/main.webp' },
       { name: 'Prefab House',                 image: '/products/prefab/house/main.webp' },
       { name: 'Prefab Cottages',              image: '/products/prefab/cottage/images/image1.png' },
-      { name: 'IOT Pods',                     image: '/products/prefab/iot-pod/image1.png' },
+      { name: 'IOT Pods',                     image: '/products/prefab/iot-pod/ext-1.png' },
       { name: 'Prefab Schools',               image: '/products/prefab/school/main.webp' },
     ]
   },
@@ -159,7 +159,7 @@ const CategoryPage = ({
       {/* ── Hero banner ── */}
       <section ref={headerRef} className="relative h-[60vh] min-h-105 overflow-hidden">
         <div className="absolute inset-0">
-          <Image src="/products/woodenseries/arcpod/arc-pod-main.jpg" alt={categoryName} fill priority className="object-cover" />
+          <Image src="/products/woodenseries/arcpod/arc-pod-main.webp" alt={categoryName} fill priority className="object-cover" />
           <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px]" />
         </div>
 

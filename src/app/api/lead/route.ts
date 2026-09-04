@@ -1,96 +1,57 @@
-// import { NextRequest, NextResponse } from "next/server";
-
-// export async function POST(request: NextRequest) {
-//   try {
-//     const body = await request.json();
-//     const { name, email, phone, message } = body;
-
-//     // Validate required fields
-//     if (!name?.trim() || !email?.trim() || !message?.trim()) {
-//       return NextResponse.json(
-//         { error: "Name, email, and message are required." },
-//         { status: 400 }
-//       );
-//     }
-
-//     // 1. Get a fresh Zoho access token
-//     const tokenResponse = await fetch(
-//       "https://accounts.zoho.in/oauth/v2/token",
-//       {
-//         method: "POST",
-//         headers: {
-//           "Content-Type": "application/x-www-form-urlencoded",
-//         },
-//         body: new URLSearchParams({
-//           refresh_token: process.env.ZOHO_REFRESH_TOKEN!,
-//           client_id: process.env.ZOHO_CLIENT_ID!,
-//           client_secret: process.env.ZOHO_CLIENT_SECRET!,
-//           grant_type: "refresh_token",
-//         }),
-//       }
-//     );
-
-//     const tokenData = await tokenResponse.json();
-
-//     if (!tokenResponse.ok || !tokenData.access_token) {
-//       console.error("Zoho token error:", tokenData);
-
-//       return NextResponse.json(
-//         { error: "Unable to connect to CRM." },
-//         { status: 500 }
-//       );
-//     }
-
-//     // 2. Create Lead in Zoho CRM
-//     const zohoResponse = await fetch(
-//       "https://www.zohoapis.in/crm/v8/Leads",
-//       {
-//         method: "POST",
-//         headers: {
-//           Authorization: `Zoho-oauthtoken ${tokenData.access_token}`,
-//           "Content-Type": "application/json",
-//         },
-//         body: JSON.stringify({
-//           data: [
-//             {
-//               Last_Name: name.trim(),
-//               Email: email.trim(),
-//               Phone: phone?.trim() || "",
-//               Description: message.trim(),
-//               Lead_Source: "Website",
-//             },
-//           ],
-//         }),
-//       }
-//     );
-
-//     const zohoData = await zohoResponse.json();
-
-//     console.log("Zoho response:", zohoData);
-
-//     if (!zohoResponse.ok || zohoData.data?.[0]?.status !== "success") {
-//       console.error("Zoho Lead creation error:", zohoData);
-
-//       return NextResponse.json(
-//         { error: "Unable to save your enquiry. Please try again." },
-//         { status: 500 }
-//       );
-//     }
-
-//     // 3. Success
-//     return NextResponse.json({ success: true });
-//   } catch (error) {
-//     console.error("Lead submission error:", error);
-
-//     return NextResponse.json(
-//       { error: "Unable to process your request." },
-//       { status: 500 }
-//     );
-//   }
-// }
-
 import { NextRequest, NextResponse } from "next/server";
+import { google } from "googleapis";
 import nodemailer from "nodemailer";
+
+async function appendLeadToSheet({
+  name,
+  email,
+  phone,
+  message,
+}: {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+}) {
+  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
+  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+
+  const privateKey =
+    process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?.replace(/\\n/g, "\n");
+
+  if (!spreadsheetId || !clientEmail || !privateKey) {
+    throw new Error("Google Sheets environment variables are not configured");
+  }
+
+  const auth = new google.auth.GoogleAuth({
+    credentials: {
+      client_email: clientEmail,
+      private_key: privateKey,
+    },
+    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+  });
+
+  const sheets = google.sheets({
+    version: "v4",
+    auth,
+  });
+
+  await sheets.spreadsheets.values.append({
+    spreadsheetId,
+    range: process.env.GOOGLE_SHEETS_RANGE || "Sheet1!A:E",
+    valueInputOption: "USER_ENTERED",
+    insertDataOption: "INSERT_ROWS",
+    requestBody: {
+      values: [[
+        new Date().toISOString(),
+        name,
+        email,
+        phone,
+        message,
+      ]],
+    },
+  });
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -105,80 +66,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ─────────────────────────────────────────
-    // 1. Get Zoho access token
-    // ─────────────────────────────────────────
+    await appendLeadToSheet({
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone?.trim() || "",
+      message: message.trim(),
+    });
 
-    const tokenResponse = await fetch(
-      "https://accounts.zoho.in/oauth/v2/token",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({
-          refresh_token: process.env.ZOHO_REFRESH_TOKEN!,
-          client_id: process.env.ZOHO_CLIENT_ID!,
-          client_secret: process.env.ZOHO_CLIENT_SECRET!,
-          grant_type: "refresh_token",
-        }),
-      }
-    );
-
-    const tokenData = await tokenResponse.json();
-
-    if (!tokenResponse.ok || !tokenData.access_token) {
-      console.error("Zoho token error:", tokenData);
-
-      return NextResponse.json(
-        { error: "Unable to connect to CRM." },
-        { status: 500 }
-      );
-    }
-
-    // ─────────────────────────────────────────
-    // 2. Create Lead in Zoho CRM
-    // ─────────────────────────────────────────
-
-    const zohoResponse = await fetch(
-      "https://www.zohoapis.in/crm/v8/Leads",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Zoho-oauthtoken ${tokenData.access_token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          data: [
-            {
-              Last_Name: name.trim(),
-              Email: email.trim(),
-              Phone: phone?.trim() || "",
-              Description: message.trim(),
-              Lead_Source: "Website",
-            },
-          ],
-        }),
-      }
-    );
-
-    const zohoData = await zohoResponse.json();
-
-    if (
-      !zohoResponse.ok ||
-      zohoData.data?.[0]?.status !== "success"
-    ) {
-      console.error("Zoho Lead creation error:", zohoData);
-
-      return NextResponse.json(
-        { error: "Unable to save your enquiry. Please try again." },
-        { status: 500 }
-      );
-    }
-
-    // ─────────────────────────────────────────
-    // 3. Send email notification
-    // ─────────────────────────────────────────
+    // Send email notification after the sheet append succeeds.
 
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,

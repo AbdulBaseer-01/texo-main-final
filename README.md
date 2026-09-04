@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form configuration
+
+The contact form appends enquiries to Google Sheets and sends an email notification. Configure these server-only environment variables in `.env.local`:
+
+```env
+GOOGLE_SHEETS_SPREADSHEET_ID=your-spreadsheet-id
+GOOGLE_SERVICE_ACCOUNT_EMAIL=your-service-account-email
+GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+GOOGLE_SHEETS_RANGE=Sheet1!A:E
+```
+
+Enable the Google Sheets API, share the spreadsheet with the service account email, and create the first-row headers `Timestamp`, `Name`, `Email`, `Phone`, and `Message`. The existing `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `CLIENT_EMAIL` variables are still required for email notifications.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
